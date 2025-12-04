@@ -1,35 +1,306 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mi primer sitio Web con PaaS - Cristian Mamani</title>
-  <style>
-    :root{--bg:#f7fafc;--card:#ffffff;--accent:#0b5fff;--muted:#6b7280}
-    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
-    body{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#eef2ff, var(--bg));padding:2rem;}
-    .container{max-width:900px;background:var(--card);border-radius:12px;box-shadow:0 8px 30px rgba(15,23,42,0.08);padding:3rem;text-align:center;}
-    h1{margin:0;font-size:2.25rem;color:var(--accent);line-height:1.05;}
-    h2{margin:.5rem 0 1.25rem;font-size:1.05rem;color:var(--muted);font-weight:600;}
-    p{color:#111827;font-size:1rem;margin:0 auto;max-width:68ch;line-height:1.6;}
-    footer{margin-top:1.5rem;color:var(--muted);font-size:0.9rem;}
-    .badge{display:inline-block;background:#eef2ff;color:var(--accent);padding:.25rem .5rem;border-radius:999px;font-weight:600;margin-top:.75rem;}
-  </style>
+  <meta charset="UTF-8" />
+  <title>Introducción a Cloud Computing y PaaS</title>
 </head>
 <body>
-  <main class="container" role="main" aria-labelledby="main-title">
-    <h1 id="main-title">Mi primer sitio Web con PaaS - Cristian Mamani</h1>
-    <h2>Maestría en Inteligencia Artificial, Machine Learning y Data Science</h2>
-    <div class="badge">Demostración práctica: GitHub + Vercel</div>
+  <h1>Introducción a Cloud Computing y PaaS</h1>
+
+  <section>
+    <h2>¿Qué es Cloud Computing?</h2>
     <p>
-      Bienvenido al portal de demostración donde exploramos el uso de plataformas <strong>PaaS (Platform as a Service)</strong>
-      para el despliegue rápido de aplicaciones web y prototipos en proyectos de Inteligencia Artificial,
-      Machine Learning y Data Science. En este sitio se muestra cómo un repositorio en GitHub puede integrarse
-      con Vercel para publicar contenido estático de forma automática y sin gestionar servidores.
+      <strong>Cloud Computing</strong> (computación en la nube) es un modelo donde puedes acceder 
+      a recursos de computación (servidores, almacenamiento, bases de datos, redes, software, etc.) 
+      a través de Internet, sin tener que comprar y mantener todo el hardware tú mismo.
     </p>
-    <footer>
-      Actividad práctica — Maestría en Inteligencia Artificial, Machine Learning y Data Science
-    </footer>
-  </main>
+    <p>
+      En vez de instalar todo en tus propios servidores, “alquilas” estos recursos en centros de datos 
+      de un proveedor de nube (como Google Cloud, AWS o Azure) y pagas según el uso.
+    </p>
+
+    <!-- SVG 1: Diagrama simple de Cloud Computing -->
+    <figure>
+      <svg width="500" height="250" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fondo -->
+        <rect x="0" y="0" width="500" height="250" fill="#f4f4f4" />
+
+        <!-- Nube -->
+        <ellipse cx="250" cy="80" rx="90" ry="40" fill="#ffffff" stroke="#999999" stroke-width="2"/>
+        <ellipse cx="205" cy="80" rx="40" ry="25" fill="#ffffff" stroke="#999999" stroke-width="2"/>
+        <ellipse cx="295" cy="80" rx="40" ry="25" fill="#ffffff" stroke="#999999" stroke-width="2"/>
+
+        <!-- Texto dentro de la nube -->
+        <text x="250" y="85" text-anchor="middle" font-family="Arial" font-size="14" fill="#333333">
+          Cloud Provider
+        </text>
+
+        <!-- Tres dispositivos (cliente) -->
+        <!-- Laptop -->
+        <rect x="60" y="165" width="80" height="40" fill="#ffffff" stroke="#555555" />
+        <rect x="55" y="205" width="90" height="8" fill="#cccccc" />
+        <text x="100" y="190" text-anchor="middle" font-family="Arial" font-size="12" fill="#333333">
+          Laptop
+        </text>
+
+        <!-- Servidor local -->
+        <rect x="210" y="165" width="60" height="50" fill="#ffffff" stroke="#555555" />
+        <circle cx="240" cy="190" r="4" fill="#00aa00" />
+        <text x="240" y="225" text-anchor="middle" font-family="Arial" font-size="12" fill="#333333">
+          Servidor
+        </text>
+
+        <!-- Móvil -->
+        <rect x="350" y="160" width="40" height="70" rx="6" ry="6" fill="#ffffff" stroke="#555555" />
+        <rect x="367" y="165" width="6" height="6" fill="#555555" />
+        <circle cx="370" cy="220" r="3" fill="#555555" />
+        <text x="370" y="245" text-anchor="middle" font-family="Arial" font-size="12" fill="#333333">
+          Móvil
+        </text>
+
+        <!-- Conexiones a la nube -->
+        <line x1="100" y1="165" x2="210" y2="110" stroke="#888888" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="240" y1="165" x2="250" y2="120" stroke="#888888" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="370" y1="160" x2="290" y2="110" stroke="#888888" stroke-width="2" stroke-dasharray="4 4"/>
+
+        <!-- Texto base -->
+        <text x="250" y="20" text-anchor="middle" font-family="Arial" font-size="16" fill="#333333">
+          Clientes conectados a la nube
+        </text>
+      </svg>
+      <figcaption>
+        Los usuarios se conectan a la nube desde diferentes dispositivos para usar recursos compartidos.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Modelos de servicio en la nube</h2>
+    <p>Los modelos más comunes de servicio en la nube son:</p>
+    <ul>
+      <li><strong>IaaS</strong> (Infrastructure as a Service): infraestructura como servicio.</li>
+      <li><strong>PaaS</strong> (Platform as a Service): plataforma como servicio.</li>
+      <li><strong>SaaS</strong> (Software as a Service): software como servicio.</li>
+    </ul>
+    <p>
+      Estos modelos se diferencian por <em>qué parte</em> de la tecnología administra el proveedor y 
+      qué parte administras tú.
+    </p>
+
+    <!-- SVG 2: Diagrama de capas IaaS / PaaS / SaaS -->
+    <figure>
+      <svg width="550" height="260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fondo -->
+        <rect x="0" y="0" width="550" height="260" fill="#f9f9f9" />
+
+        <!-- Etiquetas verticales -->
+        <text x="30" y="70" font-family="Arial" font-size="12" fill="#333333">Aplicaciones</text>
+        <text x="30" y="95" font-family="Arial" font-size="12" fill="#333333">Datos</text>
+        <text x="30" y="120" font-family="Arial" font-size="12" fill="#333333">Runtime</text>
+        <text x="30" y="145" font-family="Arial" font-size="12" fill="#333333">Middleware</text>
+        <text x="30" y="170" font-family="Arial" font-size="12" fill="#333333">SO</text>
+        <text x="30" y="195" font-family="Arial" font-size="12" fill="#333333">Virtualización</text>
+        <text x="30" y="220" font-family="Arial" font-size="12" fill="#333333">Servidores / Storage / Red</text>
+
+        <!-- Columnas: IaaS / PaaS / SaaS -->
+        <text x="150" y="40" text-anchor="middle" font-family="Arial" font-size="14" fill="#333333">IaaS</text>
+        <text x="275" y="40" text-anchor="middle" font-family="Arial" font-size="14" fill="#333333">PaaS</text>
+        <text x="400" y="40" text-anchor="middle" font-family="Arial" font-size="14" fill="#333333">SaaS</text>
+
+        <!-- Leyenda colores -->
+        <!-- Cliente -->
+        <rect x="450" y="60" width="15" height="15" fill="#ffffff" stroke="#777777"/>
+        <text x="470" y="72" font-family="Arial" font-size="11" fill="#333333">Gestiona el cliente</text>
+        <!-- Proveedor -->
+        <rect x="450" y="85" width="15" height="15" fill="#cce5ff" stroke="#777777"/>
+        <text x="470" y="97" font-family="Arial" font-size="11" fill="#333333">Gestiona el proveedor</text>
+
+        <!-- Función auxiliar: dibujar bloques -->
+        <!-- IaaS -->
+        <!-- Servidores/Storage/Red (proveedor) -->
+        <rect x="120" y="210" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Virtualización (proveedor) -->
+        <rect x="120" y="185" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- SO (cliente) -->
+        <rect x="120" y="160" width="60" height="20" fill="#ffffff" stroke="#777777" />
+        <!-- Middleware (cliente) -->
+        <rect x="120" y="135" width="60" height="20" fill="#ffffff" stroke="#777777" />
+        <!-- Runtime (cliente) -->
+        <rect x="120" y="110" width="60" height="20" fill="#ffffff" stroke="#777777" />
+        <!-- Datos (cliente) -->
+        <rect x="120" y="85" width="60" height="20" fill="#ffffff" stroke="#777777" />
+        <!-- Aplicaciones (cliente) -->
+        <rect x="120" y="60" width="60" height="20" fill="#ffffff" stroke="#777777" />
+
+        <!-- PaaS -->
+        <!-- Servidores/Storage/Red (proveedor) -->
+        <rect x="245" y="210" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Virtualización (proveedor) -->
+        <rect x="245" y="185" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- SO (proveedor) -->
+        <rect x="245" y="160" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Middleware (proveedor) -->
+        <rect x="245" y="135" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Runtime (proveedor) -->
+        <rect x="245" y="110" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Datos (cliente) -->
+        <rect x="245" y="85" width="60" height="20" fill="#ffffff" stroke="#777777" />
+        <!-- Aplicaciones (cliente) -->
+        <rect x="245" y="60" width="60" height="20" fill="#ffffff" stroke="#777777" />
+
+        <!-- SaaS -->
+        <!-- Servidores/Storage/Red (proveedor) -->
+        <rect x="370" y="210" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Virtualización (proveedor) -->
+        <rect x="370" y="185" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- SO (proveedor) -->
+        <rect x="370" y="160" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Middleware (proveedor) -->
+        <rect x="370" y="135" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Runtime (proveedor) -->
+        <rect x="370" y="110" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Datos (proveedor, típicamente) -->
+        <rect x="370" y="85" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+        <!-- Aplicaciones (proveedor) -->
+        <rect x="370" y="60" width="60" height="20" fill="#cce5ff" stroke="#777777" />
+
+        <!-- Título -->
+        <text x="275" y="20" text-anchor="middle" font-family="Arial" font-size="16" fill="#333333">
+          Responsabilidades en IaaS, PaaS y SaaS
+        </text>
+      </svg>
+      <figcaption>
+        En IaaS gestionas más componentes; en PaaS la plataforma está gestionada; 
+        en SaaS el proveedor gestiona casi todo.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>¿Qué es PaaS (Platform as a Service)?</h2>
+    <p>
+      <strong>PaaS</strong> significa <em>Platform as a Service</em> o <strong>plataforma como servicio</strong>. 
+      Es un modelo donde el proveedor de la nube te ofrece una plataforma lista para desarrollar, 
+      desplegar y gestionar aplicaciones, sin que tengas que preocuparte por el sistema operativo, 
+      la infraestructura física ni gran parte de la configuración del entorno.
+    </p>
+    <p>En PaaS, el proveedor se encarga de:</p>
+    <ul>
+      <li>Servidores, almacenamiento y red.</li>
+      <li>Virtualización.</li>
+      <li>Sistema operativo.</li>
+      <li>Middleware (por ejemplo, servidores de aplicaciones).</li>
+      <li>Runtime (Java, Node.js, .NET, Python, etc.).</li>
+    </ul>
+    <p>
+      Tú te concentras en:
+    </p>
+    <ul>
+      <li>Desarrollar el código de la aplicación.</li>
+      <li>Gestionar tus datos.</li>
+      <li>Configurar tu lógica de negocio.</li>
+    </ul>
+
+    <!-- SVG 3: PaaS centrado en el desarrollador -->
+    <figure>
+      <svg width="520" height="260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fondo -->
+        <rect x="0" y="0" width="520" height="260" fill="#f4f9ff" />
+
+        <!-- Nube PaaS -->
+        <ellipse cx="260" cy="80" rx="100" ry="45" fill="#ffffff" stroke="#999999" stroke-width="2"/>
+        <ellipse cx="215" cy="80" rx="45" ry="28" fill="#ffffff" stroke="#999999" stroke-width="2"/>
+        <ellipse cx="305" cy="80" rx="45" ry="28" fill="#ffffff" stroke="#999999" stroke-width="2"/>
+
+        <text x="260" y="70" text-anchor="middle" font-family="Arial" font-size="16" fill="#333333">
+          PaaS
+        </text>
+        <text x="260" y="90" text-anchor="middle" font-family="Arial" font-size="12" fill="#666666">
+          Plataforma gestionada
+        </text>
+
+        <!-- Capas dentro de la nube -->
+        <rect x="195" y="105" width="130" height="18" fill="#e0f0ff" stroke="#777777" />
+        <text x="260" y="118" text-anchor="middle" font-family="Arial" font-size="11" fill="#333333">
+          SO + Middleware + Runtime
+        </text>
+
+        <rect x="195" y="125" width="130" height="18" fill="#e0f0ff" stroke="#777777" />
+        <text x="260" y="138" text-anchor="middle" font-family="Arial" font-size="11" fill="#333333">
+          Escalado, seguridad y monitoreo
+        </text>
+
+        <!-- Desarrollador -->
+        <circle cx="90" cy="180" r="28" fill="#ffffff" stroke="#777777" />
+        <path d="M80 175 L100 175 L90 185 Z" fill="#777777" />
+        <text x="90" y="210" text-anchor="middle" font-family="Arial" font-size="12" fill="#333333">
+          Dev
+        </text>
+        <text x="90" y="225" text-anchor="middle" font-family="Arial" font-size="11" fill="#333333">
+          Código &amp; Datos
+        </text>
+
+        <!-- Flecha del Dev a la nube -->
+        <line x1="120" y1="175" x2="190" y2="130" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="150" y="160" font-family="Arial" font-size="11" fill="#333333">
+          Despliega aplicación
+        </text>
+
+        <!-- Usuario final -->
+        <circle cx="430" cy="180" r="28" fill="#ffffff" stroke="#777777" />
+        <path d="M420 175 L440 175 L430 185 Z" fill="#777777" />
+        <text x="430" y="210" text-anchor="middle" font-family="Arial" font-size="12" fill="#333333">
+          Usuario
+        </text>
+        <text x="430" y="225" text-anchor="middle" font-family="Arial" font-size="11" fill="#333333">
+          Usa la app
+        </text>
+
+        <!-- Flecha de la nube al usuario -->
+        <line x1="325" y1="130" x2="400" y2="170" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="350" y="155" font-family="Arial" font-size="11" fill="#333333">
+          Accede vía web
+        </text>
+
+        <!-- Definición de marcador de flecha -->
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="#555555" />
+          </marker>
+        </defs>
+
+        <!-- Título -->
+        <text x="260" y="20" text-anchor="middle" font-family="Arial" font-size="16" fill="#333333">
+          PaaS: el desarrollador se centra en la aplicación
+        </text>
+      </svg>
+      <figcaption>
+        En PaaS, el proveedor gestiona la plataforma y el desarrollador se enfoca en construir y desplegar la aplicación.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Ventajas de usar PaaS</h2>
+    <ul>
+      <li><strong>Menos administración de infraestructura:</strong> no tienes que configurar servidores ni sistemas operativos.</li>
+      <li><strong>Rapidez en el desarrollo:</strong> la plataforma ya tiene muchas herramientas integradas (bases de datos, runtimes, CI/CD, etc.).</li>
+      <li><strong>Escalabilidad:</strong> suele ser más fácil escalar la aplicación según la demanda.</li>
+      <li><strong>Enfoque en el negocio:</strong> te centras en la lógica de negocio y el código, no en la infraestructura.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Ejemplos típicos de PaaS</h2>
+    <p>
+      Algunos servicios en la nube que suelen ofrecer PaaS son:
+    </p>
+    <ul>
+      <li>Servicios de <strong>App Engine</strong> o plataformas de aplicaciones.</li>
+      <li>Plataformas de contenedores gestionadas con herramientas integradas.</li>
+      <li>Servicios que ofrecen entornos listos para ejecutar código (Java, Node, Python, etc.).</li>
+    </ul>
+  </section>
+
 </body>
 </html>
